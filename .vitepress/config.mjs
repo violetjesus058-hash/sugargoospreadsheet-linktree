@@ -18,17 +18,16 @@ export default defineConfig({
       gtag('js', new Date());
     `],
     ['meta', { name: 'google-site-verification', content: 'EnHLB-w90YQehCBgwxYRUVhmDEotaHdd9hx4cwuVWeM' }],
-    ['meta', { name: 'robots', content: 'noindex,follow' }],
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/favicon.png' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: siteTitle }],
     ['meta', { property: 'og:description', content: siteDescription }],
-    ['meta', { property: 'og:url', content: hostname }],
     ['meta', { property: 'og:image', content: `${hostname}/favicon.png` }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
     ['meta', { name: 'twitter:title', content: siteTitle }],
     ['meta', { name: 'twitter:description', content: siteDescription }],
+    ['meta', { name: 'twitter:image', content: `${hostname}/favicon.png` }],
     ['script', {}, `
       (function() {
         function track() {
@@ -41,6 +40,15 @@ export default defineConfig({
       })();
     `],
   ],
+
+  transformHead({ pageData }) {
+    const path = pageData.relativePath === 'privacy-policy.md' ? '/privacy-policy' : '/'
+    const url = `${hostname}${path}`
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+    ]
+  },
 
   themeConfig: {
     logo: '/favicon.png',

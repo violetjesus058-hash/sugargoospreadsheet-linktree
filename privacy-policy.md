@@ -1,5 +1,5 @@
 ---
-title: Sugargoo Spreadsheet Link Hub Privacy Policy
+title: Privacy Policy | Sugargoo Spreadsheet Link Hub
 description: Privacy Policy for the independent Sugargoo Spreadsheet quick-link directory.
 ---
 
